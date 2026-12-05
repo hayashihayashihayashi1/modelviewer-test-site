@@ -1,36 +1,68 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>仕事紹介メニュー</title>
+<title>【1-①】メジトーク受付、ブース案内、廊下にメジポスターなど貼り付け</title>
 
 <link rel="stylesheet" href="css/style.css">
 
 <script type="module"
-  src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  const hotspots = document.querySelectorAll('.Hotspot');
+
+  hotspots.forEach(hotspot => {
+
+    hotspot.addEventListener('click', (e) => {
+
+      if(e.target.classList.contains('popup-image')){
+        return;
+      }
+
+      const id = hotspot.id;
+
+      const targetItem = document.querySelector(
+        `.job-item[data-target="${id}"]`
+      );
+
+      if (targetItem) {
+        targetItem.click();
+      }
+
+    });
+
+  });
+
+});
+
+window.addEventListener('load', () => {
+  resetAll();
+});
+</script>
+
 </head>
 
 <body>
 
-<header class="site-header">
+<div class="top-logo">
+  <a href="index.html">
+    <img src="images/0-0_logos/20260315_mezisuta_logo.svg" alt="logo">
+  </a>
+</div>
 
-  <div class="logo-left">
-    <img src="images/0-0_logos/20260315_mezisuta_logo.svg" alt="site logo">
-  </div>
+<div class="top-buttons">
+  <button onclick="location.href='index.html'">← 戻る</button>
+  <button id="infoBtn">i info</button>
+</div>
 
-  <div class="site-title">
-    メジ☆スタ3Dマップ
-  </div>
+<h1>【1-①】メジトーク受付、ブース案内、廊下にメジポスターなど貼り付け</h1>
 
-  <div class="logo-right">
-    <img src="images/0-0_logos/20260414_mejistalogo.png" alt="hayashi logo">
-  </div>
-
-  <button id="infoBtn" class="info-btn">i</button>
-
-</header>
+<div class="viewer-container">
 
 <model-viewer 
   id="viewer"
@@ -41,51 +73,62 @@
   camera-orbit="40deg 50deg 500m"
   min-camera-orbit="auto 0deg 250m"
   max-camera-orbit="auto 90deg 600m">
+
+  <button class="Hotspot"
+    slot="hotspot-1"
+    id="hs1"
+    data-surface="2 0 1478 4709 4702 -2.609 -0.257 3.865">
+
+    <div class="HotspotAnnotation">
+      10号館5階 10502教室
+    </div>
+
+    <img
+      src=""
+      class="popup-image">
+
+  </button>
+
 </model-viewer>
 
-<div class="menu">
+</div>
 
+<svg id="lineLayer"></svg>
 
-   <a href="https://forms.gle/CULFMFqcNpawug577"target="_blank">
-    <button>【アンケート】このサイトのアンケートにご協力ください</button>
-  </a>
-
-  <a href="searchsort.html">
-    <button class="main-feature">全配置場所検索(画像未実装)</button>
-  </a>
-
-
-  <a href="01_1206_1-1_OCsite.html"><button>【1-①】メジトーク受付、ブース案内、廊下にメジポスターなど貼り付け</button></a>
-  <a href="02_1206_1-2_OCsite.html"><button>【1-②】メジ★トーク</button></a>
-  <a href="03_1206_2-1_OCsite.html"><button>【2-①】アンケート促進＆グッズ配布(アンケート回答企画)</button></a>
-  <!--<a href="04_0719_2-2_OCsite.html"><button>【2-②】アンケート促進＆グッズ配布(アンケート回答企画)</button></a>!-->
-  <a href="05_1206_3-1_OCsite.html"><button>【3-①】受付誘導・参加証確認（本館前）</button></a>
-  <a href="06_1206_3-2_OCsite.html"><button>【3-②】バッグ配布（本館前）</button></a>
-  <a href="07_1206_4-1_OCsite.html"><button>【4-①】正門～受付</button></a>
-  <a href="08_1206_4-2_OCsite.html"><button>【4-②】受付通過後</button></a>
-  <a href="09_0719_5-1_OCsite.html"><button>【5-①】屋内誘導（1号館地下 学食）</button></a>
-  <a href="10_0719_5-2_OCsite.html"><button>【5-②】屋内誘導（1号館1階 まなブース前誘導）</button></a>
-  <a href="11_1206_5-3_OCsite.html"><button>【5-③】記念館1階誘導（2階の場内誘導はCT班）</button></a>
-  <a href="12_1206_5-4_OCsite.html"><button>【5-④】10号館 エレベーターホール誘導</button></a>
-  <a href="13_1206_5-5_OCsite.html"><button>【5-⑤】10号館5階・各学科紹介ブース内（CT班も含む）</button></a>
-  <a href="14_1206_6-0_OCsite.html"><button>【6】 駅～正門誘導</button></a>
-
+<div class="bottom-panel">
+  <div class="job-item" data-target="hs1">
+    10号館5階 10502教室
+  </div>
 </div>
 
 <div class="modal-overlay" id="modal">
   <div class="modal">
     <h2>このページについて</h2>
     <p>
-      【スマホ】スワイプでモデル回転、二本指で拡大縮小<br>
-      【PC】左クリック＋ドラッグで回転<br>
-      マウスホイールで拡大縮小<br><br>
-      下のボタンから各エリアへ移動できます。<br>
+      スワイプでモデル回転、二本指で拡大縮小<br>
+      左クリックしてドラッグでモデル回転、マウスホイールで拡大縮小<br>
+      下のボタンでその場所を強調し、その場所の画像を表示します<br>
       2026ハヤシ
     </p>
   </div>
 </div>
 
+<div id="imageViewer" class="image-viewer">
+
+  <button id="imageClose" class="image-close">
+    ×
+  </button>
+
+  <img id="viewerImage" src="" alt="expanded">
+
+</div>
+
 <script>
+
+const items = document.querySelectorAll('.job-item');
+const hotspots = document.querySelectorAll('.Hotspot');
+const svg = document.getElementById('lineLayer');
+const viewer = document.getElementById('viewer');
 const modal = document.getElementById('modal');
 const infoBtn = document.getElementById('infoBtn');
 
@@ -98,21 +141,219 @@ modal.addEventListener('click', (e)=>{
     modal.style.display = 'none';
   }
 });
+
+function resetAll(){
+
+  svg.innerHTML = '';
+
+  items.forEach(i=>{
+    i.classList.remove('active');
+  });
+
+  hotspots.forEach(h=>{
+    h.classList.remove('dim');
+
+    const img = h.querySelector('.popup-image');
+
+    if(img){
+      img.style.display = 'none';
+    }
+  });
+}
+
+async function centerHotspot(target){
+
+  await viewer.updateComplete;
+
+  const hotspot = viewer.queryHotspot(target.slot);
+
+  if(!hotspot) return;
+
+  const pos = hotspot.position;
+
+  viewer.cameraTarget =
+    `${pos.x}m ${pos.y}m ${pos.z}m`;
+
+  let theta, phi, radius;
+
+  switch(target.id){
+
+    case "hs1":
+      theta = "40deg";
+      phi = "70deg";
+      radius = "150m";
+      break;
+
+    default:
+      theta = "40deg";
+      phi = "60deg";
+      radius = "200m";
+  }
+
+  viewer.cameraOrbit =
+    `${theta} ${phi} ${radius}`;
+}
+
+function drawLineTo(activeItem){
+
+  svg.innerHTML = '';
+
+  const id = activeItem.dataset.target;
+
+  const hotspot =
+    document.getElementById(id);
+
+  const rect1 =
+    hotspot.getBoundingClientRect();
+
+  const rect2 =
+    activeItem.getBoundingClientRect();
+
+  const line =
+    document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "line"
+    );
+
+  line.setAttribute(
+    "x1",
+    rect1.left + rect1.width / 2
+  );
+
+  line.setAttribute(
+    "y1",
+    rect1.top + rect1.height / 2
+  );
+
+  line.setAttribute(
+    "x2",
+    rect2.left + rect2.width / 2
+  );
+
+  line.setAttribute(
+    "y2",
+    rect2.top
+  );
+
+  line.setAttribute("stroke", "crimson");
+  line.setAttribute("stroke-width", "2");
+
+  svg.appendChild(line);
+}
+
+items.forEach(item=>{
+
+  item.addEventListener('click', ()=>{
+
+    if(item.classList.contains('active')){
+      resetAll();
+      return;
+    }
+
+    items.forEach(i=>{
+      i.classList.remove('active');
+    });
+
+    hotspots.forEach(h=>{
+
+      h.classList.add('dim');
+
+      const img =
+        h.querySelector('.popup-image');
+
+      if(img){
+        img.style.display = 'none';
+      }
+
+    });
+
+    item.classList.add('active');
+
+    const target =
+      document.getElementById(
+        item.dataset.target
+      );
+
+    target.classList.remove('dim');
+
+    const popup =
+      target.querySelector('.popup-image');
+
+    popup.style.display = 'block';
+
+    drawLineTo(item);
+
+    centerHotspot(target);
+
+  });
+
+});
+
+viewer.addEventListener('camera-change', ()=>{
+
+  const activeItem =
+    document.querySelector('.job-item.active');
+
+  if(activeItem){
+    drawLineTo(activeItem);
+  }
+
+});
+
+window.addEventListener('resize', ()=>{
+
+  const activeItem =
+    document.querySelector('.job-item.active');
+
+  if(activeItem){
+    drawLineTo(activeItem);
+  }
+
+});
+
+
+
+const popupImages =
+  document.querySelectorAll('.popup-image');
+
+const imageViewer =
+  document.getElementById('imageViewer');
+
+const viewerImage =
+  document.getElementById('viewerImage');
+
+const imageClose =
+  document.getElementById('imageClose');
+
+popupImages.forEach(img => {
+
+  img.addEventListener('click', (e) => {
+
+    e.stopPropagation();
+
+    viewerImage.src = img.src;
+
+    imageViewer.classList.add('show');
+
+  });
+
+});
+
+imageClose.addEventListener('click', ()=>{
+
+  imageViewer.classList.remove('show');
+
+});
+
+imageViewer.addEventListener('click', (e)=>{
+
+  if(e.target === imageViewer){
+    imageViewer.classList.remove('show');
+  }
+
+});
+
 </script>
-
-<footer class="site-footer">
-
-  <div class="footer-links">
-    <a href="https://www.mejiro.ac.jp/univ/jyukensei/campuslife/mejista/">メジ☆スタ公式サイト</a>
-    <a href="https://www.mejiro.ac.jp/">目白大学</a>
-  </div>
-
-  <div class="footer-copy">
-    2026 ハヤシ が作りました .サイト最終更新:2026/12/06/01:25(JST)<br>
-    すみません、ほぼ当日公開の配置表をこのサイトに反映させるのには時間が足りないので写真が一部入っていません。マップピンを参考に移動してください。
-    </div>
-
-</footer>
 
 </body>
 </html>
